@@ -483,9 +483,10 @@ impl eframe::App for App {
 
             if self.downloading || self.progress > 0.0 {
                 ui.add_space(4.0);
-                egui::ProgressBar::new((self.progress / 100.0).clamp(0.0, 1.0))
-                    .text(format!("{:.1}%", self.progress))
-                    .show(ui);
+                ui.add(
+                    egui::ProgressBar::new((self.progress / 100.0).clamp(0.0, 1.0))
+                        .text(format!("{:.1}%", self.progress)),
+                );
                 let mut parts: Vec<String> = Vec::new();
                 if !self.current_file.is_empty() {
                     parts.push(self.current_file.clone());
@@ -678,7 +679,9 @@ fn locate_worker(tx: Sender<Msg>) {
                     ));
                 }
             }
-            Err(e) => tx.send(Msg::FailedYtdlp(e)),
+            Err(e) => {
+                let _ = tx.send(Msg::FailedYtdlp(e));
+            }
         }
     });
 }
