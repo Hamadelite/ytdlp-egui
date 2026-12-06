@@ -1,0 +1,18 @@
+[package]
+name = "ytdlp-egui"
+version = "0.1.0"
+edition = "2021"
+description = "Lightweight yt-dlp GUI built with egui"
+license = "MIT"
+
+[dependencies]
+eframe = "0.31"
+rfd = "0.15"
+ureq = "2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
